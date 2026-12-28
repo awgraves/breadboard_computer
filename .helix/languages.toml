@@ -1,0 +1,9 @@
+[language-server.asm-lsp]
+command = "asm-lsp"
+
+[[language]]
+name = "nasm"          # reused for highlighting
+file-types = [{ glob = "*.s" }, { glob = "*.inc" }]
+comment-token = ";"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["asm-lsp"]
