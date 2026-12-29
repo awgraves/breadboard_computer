@@ -16,4 +16,6 @@
     pkgs.minipro # for EEPROM programmer
   ];
 
+  languages.python.enable = true;
+
 }
