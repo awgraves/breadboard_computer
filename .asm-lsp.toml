@@ -4,7 +4,7 @@ assembler = "ca65"
 instruction_set = "6502"
 
 [[project]]
-path = ""
+path = "."
 version = "0.10.1"
 assembler = "ca65"
 instruction_set = "6502"
