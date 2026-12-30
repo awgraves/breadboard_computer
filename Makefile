@@ -1,6 +1,9 @@
-.PHONY: build hexdump
+.PHONY: build clean hexdump
 build:
 	python makerom.py
+
+clean:
+	rm -rf ./build/rom.bin
 
 hexdump:
 	@hexdump -C build/rom.bin
