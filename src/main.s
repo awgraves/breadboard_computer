@@ -44,35 +44,22 @@ reset:
     lda #%00000110
     jsr lcd_cmd_send
 
-    lda #'H'
+    ldx #$0 ; init x reg
+message_print:
+    lda message,x ; load val @ message addr + x
+    beq loop ; beq already compares against zero (ie null)
     jsr lcd_char_send
-    lda #'e'
-    jsr lcd_char_send
-    lda #'l'
-    jsr lcd_char_send
-    lda #'l'
-    jsr lcd_char_send
-    lda #'o'
-    jsr lcd_char_send
-    lda #','
-    jsr lcd_char_send
-    lda #' '
-    jsr lcd_char_send
-    lda #'w'
-    jsr lcd_char_send
-    lda #'o'
-    jsr lcd_char_send
-    lda #'r'
-    jsr lcd_char_send
-    lda #'l'
-    jsr lcd_char_send
-    lda #'d'
-    jsr lcd_char_send
-    lda #'!'
-    jsr lcd_char_send
+    inx ; increment x
+    jmp message_print
 
 loop:
     jmp loop
+
+message: .asciiz "Hello, world!!" ; null terminated!
+    
+;
+; LCD subroutines
+;
 
 lcd_wait:
     pha ; save the current a register to stack
