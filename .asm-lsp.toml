@@ -10,5 +10,5 @@ assembler = "ca65"
 instruction_set = "6502"
 
 [project.opts]
-diagnostics = true
-default_diagnostics = true
+diagnostics = false
+default_diagnostics = false

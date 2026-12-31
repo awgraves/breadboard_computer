@@ -1,10 +1,10 @@
 .PHONY: clean dump map
 
-build: build/rom.o
-	ld65 build/rom.o -C linker.cfg -o build/rom.bin -m build/rom.map
+build: build/main.o
+	ld65 $^ -C src/linker.cfg -o build/rom.bin -m build/rom.map
 
-build/rom.o: rom.s
-	ca65 rom.s -o build/rom.o
+build/%.o: src/%.s
+	ca65 $< -o $@
 
 clean:
 	rm -rf build/*
